@@ -15,4 +15,5 @@ pip intall requests
 pip install python-dotenv
 pip install numpy pandas
 pip install tiktoken
+pip install sentence-transformers
 ```
