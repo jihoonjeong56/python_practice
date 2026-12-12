@@ -9,7 +9,7 @@ for text in ["Hello world", "안녕하세요"]:
 
 pairs = [
     ("Hello, how can I help you?", "안녕하셍, 무엇을 도와드릴까요?"),
-    ("Summarize the attached report.", "첨부된 보고서를 요약해 주세요.")
+    ("Summarize the attached report.", "첨부된 보고서를 요약해 주세요."),
 ]
 
 for en, ko in pairs:
@@ -19,3 +19,13 @@ for en, ko in pairs:
 
 
 # 결과를 보면 한국어가 영어보다 더 많은 토큰을 소모함을 알 수 있음
+
+
+# 긴글 비교
+def estimate_cost(text, price_per_million_tokens):
+    tokens = len(enc.encode(text))
+    return tokens / 1_000_000 * price_per_million_tokens
+
+
+long_text = "안녕하세요. " * 1000
+print(estimate_cost(long_text, 3.0))
