@@ -79,6 +79,7 @@ def ask(question: str) -> str:
     )
 
     print("\n[근거로 사용한 조각]")
+    print(f"- {sources[i]} / 조각 #{i} (유사도 {score:.2f}): {chunk[:40]}...")
     for i, score, chunk in found:
         print(f"- 조각 #{i} (유사도 {score:.2f}): {chunk[:40]}...")
     return response.text or ""
@@ -99,3 +100,25 @@ while True:
 # "적립금은 얼마부터 쓸 수 있나요?" (기대 키워드: "3,000원")
 
 # "오프라인 매장 위치가 어디인가요?" (문서에 없는 내용이라 "자료에서 찾을 수 없습니다" 답변 확인용)
+
+
+eval_set = [
+    {"question": "연차는 며칠인가요?", "keyword": "15일"},
+    {"question": "점심시간은 언제인가요?", "keyword": "12시"},
+    {"question": "재택근무 신청은 어떻게 하나요?", "keyword": "사전 승인"},
+]  # 자기 문서에 맞게 질문과 키워드를 바꾸세요
+
+
+def retrieval_hit_rate(top_k: int) -> float:
+    if not eval_set:
+        return 0.0
+    hits = 0
+    for item in eval_set:
+        found = search(item["question"], top_k)
+        if any(item["keyword"] in chunk for _, _, chunk in found):
+            hits += 1
+    return hits / len(eval_set)
+
+
+for k in (1, 3, 5):
+    print(f"top_k={k}: 검색 적중률 {retrieval_hit_rate(k):.0%}")
